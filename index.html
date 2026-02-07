@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Princess</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<div id="intro-overlay">
+    <div class="intro-content">
+        <h1 class="intro-title">Welcome Home, Princess</h1>
+        <p class="intro-subtitle">A little world built just for you Baybay.</p>
+        <button id="startBtn" onclick="document.getElementById('intro-overlay').style.opacity='0'; setTimeout(() => { document.getElementById('intro-overlay').style.display='none'; }, 1000);">Enter ❤️</button>
+    </div>
+</div>
+<body>
+
+    <main>
+        <!-- TAB 1: HOME -->
+        <div id="home" class="tab-content active-tab">
+            <div class="center-content">
+                <div class="glass-card">
+                    <h1 class="script-font">To my beautiful princess</h1>
+                    <div class="heart-icon">❤️</div>
+                    <p>I'm very lucky to have met you, Bailey.</p>
+                    
+                    <div id="timer">
+                        Loving you for: <br>
+                        <span id="time-count">Calculating...</span>
+                    </div>
+
+                    <button id="motivationBtn">✨ Click for a Smile ✨</button>
+                    <p id="motivationDisplay"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: STORY -->
+        <div id="story" class="tab-content">
+            <h2 class="script-font">Our Story</h2>
+            <div class="timeline">
+                <div class="paper-note rotate-left">
+                    <h3>Day One</h3>
+                    <p>We started off silly with a random conversation on Snapchat. March 27, 2025.</p>
+                </div>
+                <div class="paper-note rotate-right">
+                    <h3>Love</h3>
+                    <p> Oct 28th. We told each other how we really felt. That day something changed between us. Our love grew stronger that day. I never stopped loving you since and you have been the only woman I'd do anything for. I love you forever bailey.</p>
+                </div>
+                <div class="paper-note rotate-left">
+                    <h3>You</h3>
+                    <p>I feel lucky to have met this beautiful soul. I'll help heal every part of you. You are the most beautiful person I've ever seen. There's literally nothing bad about you. Every single part of you is beautiful and perfect.</p>
+                </div>
+                <div class="paper-note rotate-right">
+                    <h3>More soon.</h3>
+                    <p>I'll be updating this more and more.</p>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- TAB 3: GALLERY -->
+        <div id="gallery" class="tab-content">
+            <h2 class="script-font">Memories</h2>
+            <div class="gallery-grid">
+                <div class="polaroid rotate-right">
+                    <img src="1.jpg" alt="Memory 1">
+                    <div class="caption">Silly Moments</div>
+                </div>
+                <div class="polaroid rotate-left">
+                    <img src="2.jpg" alt="Memory 2">
+                    <div class="caption">Very Silly</div>
+                </div>
+                <div class="polaroid rotate-right">
+                    <img src="3.jpg" alt="Memory 3">
+                    <div class="caption">Us ❤️</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: LETTER -->
+        <div id="letter" class="tab-content">
+            <div class="paper-letter">
+                <h2 class="script-font">To You,</h2>
+                <p>
+                    "I wanted to make something that lasts longer than flowers. 
+                    This code will run forever, just like my love for you. 
+                    You are my favorite bug to fix."
+                </p>
+                <br>
+                <p>— Yours Always</p>
+                
+                <button id="surpriseBtn">Open Gift 🎁</button>
+                
+                <p id="hiddenMessage" class="hidden">I Love You! ❤️</p>
+                
+                <div id="kissGif" class="hidden" style="text-align: center; margin-top: 20px;">
+                    <img src="kisses.gif" alt="Kiss" style="width: 150px; border-radius: 10px;">
+                    <img src="kiss2.gif" alt="Kiss" style="width: 150px; border-radius: 10px;">
+                    <p style="margin-top:10px; font-size:0.8rem;">YOU PICKED YES!!! I LOVE YOU SO MUCH BAILEY.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: REASONS -->
+        <div id="reasons" class="tab-content">
+            <div class="paper-letter">
+                <h2 class="script-font">100 Reasons</h2>
+                <ul style="text-align: left; margin-top: 20px; line-height: 2;">
+                <ul id="reasonsList">
+                    <li>1. Your smile</li>
+                    <li>2. The way you laugh</li>
+                    <li>3. How you support me</li>
+                    <li>4. Your beautiful eyes</li>
+                    <li>5. The way you say my name</li>
+                    <li>6. Your Kindness</li>
+                    <li>7. Your Loyalty</li>
+                    <li>8. Your beautiful nose.</li>
+                    <li>9. How I can be myself around you</li>
+                    <li>10. Your company</li>
+                    <li>11. Your voice</li>
+                    <li>12. Your silliness </li>
+                    <li>13. Your jokes</li>
+                    <li>14. Your height</li>
+                    <li>15. every "I love you"</li>
+                    <li>16. Your effort</li>
+                    <li>17. Our deep talks</li>
+                    <li>18. Our strong bond</li>
+                    <li>19. Your trust</li>
+                    <li>20. Your care</li>
+                    <li>21. Your affection</li>
+                    <li>22. Your happiness</li>
+                    <li>23. Your excitement</li>
+                    <li>24. Your Beautiful face</li>
+                    <li>25. Your support</li>
+                    <li>26. Your understanding</li>
+                    <li>27. Your randomness</li>
+                    <li>28. Your yaps</li>
+                    <li>29. Your Goodmorning and Goodnight Texts </li>
+                    <li>30. Your uniqueness </li>
+                    <li>31. Your arms</li>
+                    <li>32. Your snaps</li>
+                    <li>32. YOur style</li>
+                    <li>33. Your Honesty</li>
+                    <li>34. Your Grace</li>
+                    <li>35. Your silly nicknames</li>
+                    <li>36. I love how smart you are</li>
+                    <li>37. I love how you are talented at many things</li>
+                    <li>38. I love how you never change for anyone</li>
+                    <li>39. I love how you still love me</li>
+                    <li>40. Your gratefulness</li>
+                    <li>41. I love how we can talk for hours</li>
+                    <li>42. I love how you're running on my mind all day</li>
+                    <li>43. I love when you try to annoy me</li>
+                    <li>44. I love how you make me feel complete</li>
+                    <li>45. I love your skin</li>
+                    <li>46. I love your thin eyebrows</li>
+                    <li>47. I love how beautiful you are</li>
+                    <li>48. I love that when I think about you I randomly smile</li>
+                    <li>49. I love colleting pictures of you (Give me more pleasse)</li>
+                    <li>50. I love surprising you.</li>
+                    <li>51. I love spoiling you</li>
+                    <li>52. Your creativity</li>
+                    <li>53. Youre adorable</li>
+                    <li>54. You telling me about your past</li>
+                    <li>55. Telling me about literally everything</li>
+                    <li>56. I love how you are strong mentally</li>
+                    <li>57. I love how you always come to me if you have any probelems</li>
+                    <li>58. I love how you make me feel</li>
+                    <li>59. I love BAIESEY WAISEY</li>
+                    <li>60. I love your lips</li>
+                    <li>61. I LOVE listening to you</li>
+                    <li>62. I love how you can cheer me up instantly</li>
+                    <li>63. Your love for animals. Cinderella type shi or was it snow white.</li>
+                    <li>64. I love your patience with me</li>
+                    <li>65. I love your sarcasm</li>
+                    <li>66. Our roblox memories</li>
+                    <li>67. SIX SEVENN?? SIX SEVEN. Sorry. I Love your energy.</li>
+                    <li>68. I love how I can NEVER get bored of you</li>
+                    <li>69. Your hobbiess</li>
+                    <li>70. I love how you never judge people</li>
+                    <li>Hold on. Poop break</li>
+                    <li>71. I love how you make me feel close when we are thousand of miles apart.</li>
+                    <li>72. I love when your name pops up on my notifications </li>
+                    <li>73. I love talking to you about everything </li>
+                    <li>74. I love that our first hug is gonna be the best moment of my life.</li>
+                    <li>75. I love that you are worth every single second of the wait.</li>
+                    <li>76. I love how we are each others safe place.</li>
+                    <li>77. I love that you are the best thing that happened to me. </li>
+                    <li>78. I love callin you nicknames</li>
+                    <li>79. I love your unique music taste.</li>
+                    <li>80. I love when you yap about adopt me.</li>
+                    <li>81. I love how cute you are.</li>
+                    <li>82. You're so cute when telling me about the pets you like.</li>
+                    <li>83. I love how you do your mascara</li>
+                    <li>84. I love those 3 little moles on your beautiful face.</li>
+                    <li>85. I love your hooded shaped eyes.</li>
+                    <li>86. I love your sense of style.</li>
+                    <li>87. I love your smile lines its adorable.</li>
+                    <li>88. I love your faint dimple when you smile.</li>
+                    <li>89. I love when you randomly send me a pic of you SMILING.</li>
+                    <li>90. I love DIEGO AND SPICE. Spice looks tasty</li>
+                    <li>91. I love making surprises for you.</li>
+                    <li>92. I love writing this for you.</li>
+                    <li>93. I love making you happy</li>
+                    <li>94. I love how you are naturally beautiful</li>
+                    <li>95. I love randomly thinking of you</li>
+                    <li>96. I love that you know what you want</li>
+                    <li>97. I love that you are as beautiful as a white lily. </li>
+                    <li>98. I love how lucky you make me feel</li>
+                    <li>99. I love how I fell for your heart and mind before anything else. </li>
+                    <li>100. I LOVE EVERY single thing about you gorgeous.</li>
+                </ul>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB 6: PROMISE (Drag Envelope) -->
+        <div id="ring" class="tab-content">
+            <div class="center-content" style="padding-top: 50px;">
+                <h2 class="script-font" style="color: white; margin-bottom: 20px;">A Promise</h2>
+                <br><br><br>
+                <div class="envelope-wrapper">
+                    <div class="envelope-back"></div>
+                    <div class="letter-card">
+                        <div class="img-container">
+                            <img src="loves.gif" alt="Sticker">
+                            <img src="flowers.gif">
+                        </div>
+                        <h3>Hello Beautiful</h3>
+                        <p>I promise to always be there for you and ONLY think of you.</p>
+                    </div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap"></div>
+                    
+                    <!-- Drag Handle -->
+                    <div class="drag-area">
+                        <div class="drag-track"></div>
+                        <div class="drag-heart" id="dragHeart">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="drag-text">Pull Down</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 7: BOARD -->
+        <div id="board" class="tab-content">
+            <h2 class="script-font">Write to Me</h2>
+            <div class="board-container">
+                 <p style="text-align:center; padding-top:50px; color:#888;">(Paste Padlet Code Here)</p>
+            </div>
+        </div>
+
+        <div id="game" class="tab-content">
+    <div class="glass-card">
+        <h2 class="script-font">Catch My Love</h2>
+        <p>Help the bear catch the falling hearts!</p>
+        
+        <h3 id="scoreBoard">Score: 0</h3>
+        
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="320" height="400"></canvas>
+            
+            <div id="mobileControls">
+                <p><i class="fas fa-arrow-left"></i> Drag to Move <i class="fas fa-arrow-right"></i></p>
+            </div>
+        </div>
+
+        <button id="startGameBtn" style="margin-top:15px; background:#ff6b6b; color:white; border:none; padding:10px 20px; border-radius:20px;">
+            Start Game 🎮
+        </button>
+    </div>
+</div>
+
+    </main>
+
+    <!-- POPUP MODAL -->
+    <div id="loveModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Wait! One Question...<p>WILL YOU BE MY VALENTIE?</p></h3>
+            
+            <div class="modal-buttons">
+                <button id="yesBtn">YES! ❤️</button>
+                <button id="noBtn">No 🙄</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <button class="nav-btn active" onclick="openTab('home')"><i class="fas fa-home"></i></button>
+        <button class="nav-btn" onclick="openTab('story')"><i class="fas fa-heart"></i></button>
+        <button class="nav-btn" onclick="openTab('gallery')"><i class="fas fa-camera"></i></button>
+        <button class="nav-btn" onclick="openTab('letter')"><i class="fas fa-envelope"></i></button>
+        <button class="nav-btn" onclick="openTab('reasons')"><i class="fas fa-star"></i></button>
+        <button class="nav-btn" onclick="openTab('ring')"><i class="fas fa-ring"></i></button>
+        <button class="nav-btn" onclick="openTab('game')"><i class="fas fa-gamepad"></i></button>
+
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

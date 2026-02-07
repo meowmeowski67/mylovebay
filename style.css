@@ -1,0 +1,607 @@
+* { 
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    color:rgb(104, 64, 14);
+    min-height:100vh;
+    padding-bottom:90px;
+    overflow-x: hidden;
+    color:white;
+    position: relative;
+} 
+body::before{
+    content: "";
+    position: fixed; /* Sticks to screen */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1 );
+    background-size: cover;
+    background-position: center;
+    animation: gradientBG 15s ease infinite;
+    background-image: url(bg.png);
+    
+    filter: blur(4px);
+    transform: scale(1.1);
+}
+
+.tab-content{
+    display:none;
+    padding: 20px;
+    animation: fadeIn 0.6s ease;
+
+}
+.tab-content.active-tab {
+    display: block;
+}
+
+@keyframes fadeIn { 
+    from{ opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: translateY(0);}}
+    
+.content-wrapper {
+    height: 70vh;
+    display: flex;
+    align-items:center;
+    justify-content: center;
+}
+
+.glass-card{
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    padding:40px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    color: white;
+}
+
+.heart-icon{
+    font-size: 4rem;
+    margin: 20px 0;
+    animation: beat 1s infinite;
+}
+@keyframes beat {
+    0%, 100% {transform: scale(1);} 50% { transform: scale(1.5);}
+}
+#timer{
+    background: #ffffff;
+    color:#ff6b6b;
+    padding:10px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    font-family: cursive;
+    backdrop-filter: blur(10px);
+    z-index: -1;
+}
+
+.timeline{
+    max-width: 500px;
+    margin: 0 auto;
+}
+#motivationBtn{
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid white;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-weight: bold;
+    
+}
+#motivationDisplay {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-style: italic;
+    min-height: 25px; /* Keeps space so layout doesn't jump */
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    animation: fadeIn 0.5s ease;
+}
+.paper-note {
+    background-color: #fff9c4;
+    padding: 20px;
+    margin: 30px auto;
+    width: 80%;
+    max-width: 350px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+    position: relative;
+    color: #555;
+}
+.rotate-left{
+    transform: rotate(-3deg) !important;
+}
+.rotate-right{
+    transform: rotate(3deg) !important;
+}
+.paper-note::before{
+    content:'';
+    position: absolute;
+    top:-10px;
+    left:50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+
+#gallery img{
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0 ;
+}
+
+.gallery-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+
+/* --- TIGHTER POLAROID STYLE --- */
+
+.polaroid {
+    background-color: white !important;
+    
+    /* THE FIX IS HERE: */
+    /* Top/Sides = 10px (Very thin border) */
+    /* Bottom = 45px (Much shorter, just enough for text) */
+    padding: 10px;       
+    
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.25);
+    width: 300px;
+    max-width: 90%;
+    transform: rotate(-2deg);
+    transition: all 0.3s ease;
+    text-align: center;
+    border-radius: 3px;
+}
+
+.polaroid img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #eee; 
+}
+
+.caption {
+    /* Pull the text up closer to the image */
+    margin-top: 10px; 
+    font-family: 'Brush Script MT', cursive;
+    font-size: 1.6rem;
+    color: #333 !important;
+    line-height: 1.2;
+}
+
+/* Hover Effect stays the same */
+.polaroid:hover {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 10;
+}
+/* --- LETTER TAB FIX --- */
+
+.envelope-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.paper-letter {
+    background-color: white !important;
+    color: #333 !important;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    
+    /* FIX: Put the line at the BOTTOM (29px empty, 1px line) */
+    background-image: linear-gradient(transparent 29px, #999 30px);
+    background-size: 100% 30px; 
+    line-height: 30px; /* Text height matches line height perfectly */
+    
+    font-family: 'Courier New', Courier, monospace; 
+    font-weight: 600;
+}
+
+/* Make the heading look handwritten */
+.paper-letter h2 {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 2.5rem;
+    color: #d32f2f !important; /* Red Title */
+    margin-bottom: 10px;
+    text-shadow: none;
+    background: none;
+}
+
+/* Fix the button so it stands out */
+#surpriseBtn {
+    margin-top: 30px;
+    background: #ff4d6d;
+    color: white !important; /* Button text stays white */
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-family: sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 77, 109, 0.4);
+    display: block; /* Centers the button */
+    margin-left: auto;
+    margin-right: auto;
+}
+.favorite-things{
+        background-color: white !important; /* Force solid white paper */
+    color: #333 !important;             /* Force Dark Grey text */
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    
+    /* THE LINED PAPER EFFECT */
+    background-image: linear-gradient(#999 1px, transparent 1px);
+    background-size: 100% 30px; /* Sets line height to 30px */
+    line-height: 30px;          /* Makes text sit exactly on the lines */
+    
+    /* Typewriter Font */
+    font-family: 'Courier New', Courier, monospace; 
+    font-weight: 600;
+}
+/*more here  
+*/
+
+.navbar {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: white; padding: 10px 30px;
+    border-radius: 50px; /* Pill shape */
+    display: flex; gap: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+.nav-btn {
+    background: none; border: none; font-size: 1.3rem;
+    color: #ccc; cursor: pointer; transition: 0.3s;
+}
+.nav-btn.active { color: #ff6b6b; transform: scale(1.2); }
+
+/* --- POPUP MODAL STYLES --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5); /* Dark transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Sit on top of everything */
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 400px;
+    position: relative; /* Important for button movement */
+}
+
+.modal h3 {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 2.5rem;
+    color: #d32f2f;
+    margin-bottom: 10px;
+}
+
+.modal-buttons {
+    margin-top: 30px;
+    height: 60px; /* Give space for buttons to move */
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+#noBtn {
+    background: #ccc; /* Gray color for No */
+    color: #555;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    position: absolute; /* Allows it to fly around */
+    transition: all 0.2s ease; /* Makes it slide smoothly */
+}
+
+/* Helper to hide things */
+.hidden {
+    display: none !important;
+}
+
+/* --- DRAG ENVELOPE STYLES --- */
+
+/* =========================================
+   "SHORT LETTER" FIX (FINAL)
+   ========================================= */
+
+.envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: 100px auto 0 auto;
+}
+
+.envelope-back {
+    position: absolute; width: 100%; height: 100%;
+    background-color: #c0392b; border-radius: 5px; 
+    z-index: 1;
+}
+
+/* THE LETTER (Hidden Inside) */
+.letter-card {
+    position: absolute; 
+    bottom: 0; 
+    left: 10%; /* Center it horizontally */
+    width: 80%; 
+    
+    /* FIX 1: Make it SHORT (60%) so it hides deep in the pocket */
+    height: 60%; 
+    
+    background: white;
+    text-align: center; padding: 5px;
+    border-radius: 5px;
+    
+    /* FIX 2: Z-Index 2 (Low) */
+    z-index: 2; 
+    
+    transition: all 0.6s ease-in-out 0.2s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    overflow: hidden; /* Hide content if it gets too big */
+}
+
+/* Hide images when closed to save space */
+.letter-card .img-container { opacity: 0; transition: 0.2s; } 
+.letter-card h3 { font-size: 0.8rem; margin: 0; color: #c0392b; }
+.letter-card p { display: none; } /* Hide text when closed */
+
+/* FRONT POCKET (Red Triangle) */
+.envelope-front {
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 0; 
+    /* FIX 3: Z-Index 10 (High) - Sits ON TOP of letter */
+    z-index: 10; 
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 110px solid #e74c3c;
+}
+
+/* TOP FLAP */
+.envelope-flap {
+    position: absolute; top: 0; left: 0;
+    width: 0; height: 0; 
+    /* FIX 4: Z-Index 20 (Highest) */
+    z-index: 20; 
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #c0392b;
+    transform-origin: top;
+    transition: transform 0.4s ease;
+}
+
+/* --- DRAG UI --- */
+.drag-area {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    z-index: 30; /* Top of everything */
+    display: flex; justify-content: center; transition: opacity 0.5s;
+}
+.drag-track { position: absolute; top: 0; width: 2px; height: 100px; background: rgba(255,255,255,0.5); }
+.drag-heart {
+    position: absolute; top: 20px; width: 40px; height: 40px;
+    background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+    color: #c0392b; font-size: 1.2rem; cursor: grab; touch-action: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.drag-text { position: absolute; top: 70px; color: white; font-size: 0.8rem; font-weight: bold; opacity: 0.8; }
+
+/* =========================================
+   OPEN ANIMATION (MAGICAL GROWTH)
+   ========================================= */
+
+.envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+.envelope-wrapper.open .drag-area { opacity: 0; pointer-events: none; }
+
+/* When Opening: Grow big, slide up, jump to front */
+.envelope-wrapper.open .letter-card {
+    height: 120%; /* Grow tall */
+    width: 100%;  /* Grow wide */
+    left: 0;
+    transform: translateY(-180px); /* Slide UP */
+    z-index: 100; /* Jump to front */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    padding: 20px;
+}
+
+/* Reveal content when open */
+.envelope-wrapper.open .letter-card .img-container { opacity: 1; }
+.envelope-wrapper.open .letter-card p { display: block; margin-top: 5px; font-size: 0.8rem; color: #444; }
+.envelope-wrapper.open .letter-card h3 { font-size: 1.2rem; }
+.img-container img { height: 40px; margin: 0 5px; display: inline-block; }
+
+/* --- INTRO OVERLAY STYLES --- */
+#intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* A romantic soft gradient */
+    background: url('lillies.gif');
+    z-index: 10000; /* Sit on top of absolutely everything */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s; /* Smooth fade out */
+}
+
+/* Hide class to fade it away */
+/* REPLACE YOUR EXISTING .fade-out BLOCK WITH THIS */
+#intro-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; /* <--- THIS IS THE MAGIC FIX */
+        /* <--- DOUBLE SAFETY */
+}
+.active-tab .glass-card {
+    animation: cardEntrance 1.5s ease-out;
+}
+
+@keyframes cardEntrance {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.intro-content {
+    text-align: center;
+    color: rgb(233, 62, 182);
+}
+
+.intro-title {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 4rem;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    animation: floatUp 1.5s ease-out;
+}
+
+.intro-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards 0.5s; /* Delays appearance */
+}
+
+#startBtn {
+    background: white;
+    color: #ff6b6b;
+    border: none;
+    padding: 15px 50px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+    transition: transform 0.3s ease;
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards 1s; /* Delays appearance more */
+}
+
+#startBtn:hover {
+    transform: scale(1.1); /* Grows slightly when hovered */
+}
+
+/* Simple animations */
+@keyframes floatUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* --- HEART TRAIL --- */
+.trail {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 10px #fff, 0 0 20px #ff6b6b;
+    animation: fadeTrail 1s linear forwards;
+}
+
+@keyframes fadeTrail {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+}
+
+/* --- GAME STYLES --- */
+/* REPLACE THE OLD .canvas-wrapper WITH THIS */
+.canvas-wrapper {
+    position: relative;
+    /* 1. Center the wrapper itself on the page horizontally */
+    margin: 20px auto;
+    
+    /* 2. Use Flexbox to force items INSIDE it to center */
+    display: flex;
+    flex-direction: column; /* Stack canvas on top of text */
+    align-items: center;    /* The magic line that centers horizontally */
+    justify-content: center;
+
+    /* Aesthetic styles */
+    border: 4px solid white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    background: #ffe6e6; /* Light pink sky */
+    overflow: hidden;
+    
+    /* Ensure it fits nicely */
+    width: fit-content;
+    max-width: 100%; 
+}
+
+#gameCanvas {
+    display: block; /* Removes weird spacing */
+    background: radial-gradient(circle, #ffe6e6 0%, #ffc3a0 100%);
+}
+
+#mobileControls {
+    color: #ff6b6b;
+    font-size: 0.8rem;
+    padding: 5px;
+    background: rgba(255,255,255,0.5);
+}
+.reasons-container {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+#reasonsList li {
+    list-style-type: '🪷 '; /* Lily bullet points */
+    margin-bottom: 12px;
+    text-align: left;
+    line-height: 1.4;
+    font-family: 'Courier New', monospace;
+    color: #333;
+    opacity: 1; /* Changed from 0 to 1 to ensure they show up immediately for now */
+}
+
+/* Custom scrollbar for the reasons */
+.reasons-container::-webkit-scrollbar {
+    width: 5px;
+}
+.reasons-container::-webkit-scrollbar-thumb {
+    background: #ff6b6b;
+    border-radius: 10px;
+}
